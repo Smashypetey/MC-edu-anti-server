@@ -1,20 +1,11 @@
-# Education validation — December 16, 2026
+# Education client validation - December 17, 2026
 
-Built from the latest Bedrock feature sources with Education-specific player validation, camera/hand hooks, camera layout, launcher package/version guard and world-save locations. Camera stride is 288 bytes; orientation/position/model-view offsets are 48/64/220. Hook entry bytes were checked against the installed Education executable and checked again at runtime.
+Supports Education package 1.26.3400.0 (executable 1.26.34.0), Windows x64.
 
-Passed live on Education package 1.26.3400.0 / file 1.26.34.0:
+The current DLL was rebuilt successfully. Assertion-enabled aim tests passed for closest-player selection in all directions, hitbox reach, angle wrapping, mouse direction, easing, bounded variation, smaller corrections near alignment, a resting band and pending-packet compensation. Threshold checks passed: 10 degrees retains the fine correction limit, while errors above 10 degrees double correction gain and speed limits (up to 12 mouse counts per axis). The controller uses a nominal 4 ms timer; scheduling and rendering determine actual response.
 
-- Launcher loads the DLL, opens the Education menu automatically and reveals the existing menu on relaunch.
-- Connected local player, changing tick counter, valid native camera/input and installed hand hook; reported write errors stayed zero.
-- F12 hides the menu from the menu window; the minimap is visible in gameplay and hidden in the tools menu.
-- Terrain reader decoded 1,684 saved subchunks with zero unsupported records. Rotating terrain and local seed were visible in the minimap; ore cache was produced.
-- Freecam checkbox enables the camera mode; hand hiding was visible and its override counter increased. Freecam was turned off afterward. No block clicks or movement inputs were used.
+Native camera/freecam/input/ore regression tests passed for the shared implementation before the final aim-only adjustments. F4 input tests cover one toggle per press and consumption of the key so it does not also open Minecraft's Social panel.
 
-Passed assertion-enabled native tests compiled against Education sources:
+Live mouse response and F4 behavior were verified on Bedrock using the shared controller. This Education build has not been live-tested in this session. The final adaptive correction and 10-degree threshold passed automated tests but have no new live convergence measurement. Inverted mouse look is unsupported.
 
-- Player-only aim, reach/retention, world/session release, shared render result, stale-result rejection, fast easing, shortest-angle wrapping, bounded smooth motion and sampled hitbox intersection.
-- Camera-relative movement, pose preservation, hand restoration, movement/click forwarding, displayed-camera ESP projection, ore formats/colors/range/scope, connected geometry and invalidation.
-- Registry discovery, delayed local readiness and memory-region filtering.
-- GPU initialization/shaders, native projection, yaw/pitch, transparent clear and dense ore drawing (32,768 ores / 393,216 edges).
-
-No remote players were loaded, so live player aim and player ESP tracking remain unverified. Camera movement, live mob ESP, flight and block interaction were not exercised in this session. An automated game-window F9 press did not establish a toggle; the menu checkbox did. No every-frame performance guarantee is made. Future game versions require a matching profile.
+Aim injects relative mouse motion only and pauses in menus/chat, outside game focus, or during freecam. It does not inject clicks or movement keys. Terrain/seed/ores require saved local-world data; joined-server data is unavailable. Saved data can lag world changes. No every-frame performance guarantee is made.
